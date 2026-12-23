@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preload" as="image" type="image/webp" href="res/kidney-stone/frame-0.webp" fetchpriority="high">
+    <script src="js/scroll_art.js" defer></script>
+    <script src="js/koi.js" defer></script>
+    <script src="js/contact.js" defer></script>
+    <title>Northern Litho</title>
+  </head>
+  <body>
+  <header class="site-header">
+    <a class="site-header__brand" href="/" aria-label="Northern Litho, home">
+      <img class="site-header__logo" src="res/logo.svg" alt="" width="202" height="95">
+      <span class="site-header__name">Northern Litho</span>
+    </a>
+  </header>
+  <section class="scroll-art" data-frames="res/kidney-stone/frame-{i}.webp" data-count="7"
+           data-weights="1.4 .8 1 .8 2.2 .8 1.4" data-zoom="0.04" data-autoplay="3"
+           role="img" aria-label="Pen sketch of a standing man doubling over with kidney-stone pain, clutching his side and lower back">
+    <div class="scroll-art__sticky"><canvas class="scroll-art__canvas"></canvas></div>
+  </section>
+  </body>
+</html>

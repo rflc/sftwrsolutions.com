@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact us | sftwr solutions</title>
+    <meta name="description" content="Tell us about your website and how you want people and AI agents to use it.">
+    <link rel="canonical" href="https://sftwrsolutions.com/contact.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="sftwr solutions">
+    <meta property="og:title" content="Contact us | sftwr solutions">
+    <meta property="og:description" content="Tell us about your website and how you want people and AI agents to use it.">
+    <meta property="og:url" content="https://sftwrsolutions.com/contact.html">
+    <meta property="og:image" content="https://sftwrsolutions.com/src/res/claude/share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="src/res/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="src/res/claude/fonts/lato-300.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="src/css/main.css">
+    <script src="src/js/contact.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="src/res/logo.svg" alt="" class="logo" width="26" height="32">
+        <span>sftwr solutions</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html#tools">Tools for agents</a>
+        <a href="index.html#performance">Performance</a>
+        <a href="index.html#integration">Integration</a>
+        <a class="nav-contact" href="contact.html" aria-current="page">Contact us</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="contact-page">
+        <h1>Contact us</h1>
+        <p>Prefer email? Write to <a href="mailto:hello@sftwrsolutions.com">hello@sftwrsolutions.com</a>.</p>
+        <div class="contact-panel">
+          <form class="contact" id="contact-form" action="https://api.web3forms.com/submit" method="post" aria-label="Contact us">
+            <input type="hidden" name="access_key" value="76dae9e4-6d2b-4e7c-a4d0-5d5965b5b019">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s.]+(\.[^@\s.]+)*\.[A-Za-z][^@\s.]+" title="Enter a full email address, like name@example.com" required>
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" maxlength="5000" required></textarea>
+            <input class="contact-trap" name="botcheck" type="checkbox" tabindex="-1" aria-hidden="true">
+            <button class="contact-submit" type="submit">Send</button>
+            <div class="contact-status" role="status"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-main">
+        <a class="brand" href="index.html">
+          <img src="src/res/logo.svg" alt="" class="logo" width="26" height="32">
+          <span>sftwr solutions</span>
+        </a>
+        <p class="footer-about">We help you capitalize on your human and non-human visitors alike, with tools that empower agents to understand your products and services.</p>
+        <nav class="footer-links" aria-label="Footer">
+          <p>Questions?<br><a href="contact.html" aria-current="page">Reach out for inquiries</a></p>
+        </nav>
+        <small class="footer-legal">&copy; 2026 sftwr solutions. All rights reserved.</small>
+      </div>
+      <div class="footer-bar"></div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 138.5 821 451" width="821" height="451">
+  <!-- Optional: sits behind the block so no hairline gaps show between facets. Safe to delete. -->
+  <path id="seam-backing" fill="#4a90c8" d="M577.5 141.6L744.1 141.6L868.2 264.7L868.2 463.7L743.5 586.8L528 586.8L478.8 499.3L528 408.6L479.1 319.2L528.6 229.4Z"/>
+  <g id="block">
+    <path id="facet-01" fill="#7cbde1" d="M576.7 139.3L745 139.3L623.3 225.7Z"/>
+    <path id="facet-02" fill="#65add9" d="M576.7 139.3L623.3 225.7L527.3 228Z"/>
+    <path id="facet-03" fill="#5da9d7" d="M745 139.3L761.7 267.3L623.3 225.7Z"/>
+    <path id="facet-04" fill="#4e95cb" d="M745 139.3L870.3 263.7L761.7 267.3Z"/>
+    <path id="facet-05" fill="#9cd0e9" d="M527.3 228L623.3 225.7L574.3 318.7Z"/>
+    <path id="facet-06" fill="#78bbe0" d="M477.3 318.7L527.3 228L574.3 318.7Z"/>
+    <path id="facet-07" fill="#76b9df" d="M623.3 225.7L761.7 267.3L674.7 318.3L623.3 411.7L574.3 318.7Z"/>
+    <path id="facet-08" fill="#61abd8" d="M477.3 318.7L574.3 318.7L526.7 409Z"/>
+    <path id="facet-09" fill="#509bcf" d="M526.7 409L574.3 318.7L623.3 411.7L575 501.3Z"/>
+    <path id="facet-10" fill="#4d96cb" d="M674.7 318.3L761.7 267.3L808.3 361L750 451L623.3 411.7Z"/>
+    <path id="facet-11" fill="#4683b8" d="M761.7 267.3L870.3 263.7L808.3 361Z"/>
+    <path id="facet-12" fill="#3f75aa" d="M870.3 263.7L870.3 464.7L808.3 361Z"/>
+    <path id="facet-13" fill="#3669a2" d="M808.3 361L870.3 464.7L750 451Z"/>
+    <path id="facet-14" fill="#4789c1" d="M526.7 409L575 501.3L477 500.7Z"/>
+    <path id="facet-15" fill="#3d74aa" d="M477 500.7L575 501.3L526.7 589Z"/>
+    <path id="facet-16" fill="#4483bb" d="M623.3 411.7L750 451L575 501.3Z"/>
+    <path id="facet-17" fill="#3a71a7" d="M575 501.3L750 451L744.3 589Z"/>
+    <path id="facet-18" fill="#2d5b93" d="M575 501.3L744.3 589L526.7 589Z"/>
+    <path id="facet-19" fill="#2b578f" d="M750 451L870.3 464.7L744.3 589Z"/>
+  </g>
+  <g id="triangles">
+    <path id="triangle-01" fill="#95cbe6" d="M99 302.3L146.7 388.7L50.3 388.7Z"/>
+    <path id="triangle-02" fill="#8fc6e4" d="M174 269.7L273 269.7L224 357.7Z"/>
+    <path id="triangle-03" fill="#74b5db" d="M186 361.3L235 448.7L137.7 448.7Z"/>
+    <path id="triangle-04" fill="#7dbadd" d="M330.3 230.3L379.3 318.7L282 318.7Z"/>
+    <path id="triangle-05" fill="#71b3db" d="M282 319L330.7 409.3L232.7 409.3Z"/>
+    <path id="triangle-06" fill="#95cae6" d="M331 157.7L428.7 157.7L380 246Z"/>
+    <path id="triangle-07" fill="#95cbe6" d="M477.3 139L527 228.3L428.7 228.3Z"/>
+    <path id="triangle-08" fill="#4a8cc3" d="M428.3 229L477.3 318.7L379.3 318.7Z"/>
+    <path id="triangle-09" fill="#79b8dd" d="M379.3 318.7L477.3 318.7L428.7 409Z"/>
+    <path id="triangle-10" fill="#4582b9" d="M477.3 318.7L526.7 409L428.7 409Z"/>
+    <path id="triangle-11" fill="#4f99cc" d="M330.7 409.3L428.7 409.3L379.3 498.3Z"/>
+    <path id="triangle-12" fill="#539cd0" d="M331 471L379.7 558.7L281.7 558.7Z"/>
+  </g>
+</svg>

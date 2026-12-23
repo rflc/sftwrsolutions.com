@@ -1,0 +1,16 @@
+# sftwr solutions
+
+> We help you capitalize on your human and non-human visitors alike, with tools that empower agents to understand your products and services.
+
+## What we offer
+
+- WebMCP: exposes contextual actions agents can call upon, such as a booking system.
+- Open Knowledge Format: a representation of an organization's knowledge base, used by agents to better understand the organization.
+- Code Execution: directly exposes functions an agent can call to take a predetermined action.
+- Performant websites editable by their owners: no CMS; each comes with a SKILLS.md file so an AI model can edit the code in keeping with the project's design and technological direction.
+- Deeper integration and automation beyond AI web optimization.
+
+## Contact
+
+- [Contact form](https://sftwrsolutions.com/contact.html)
+- Email: hello@sftwrsolutions.com

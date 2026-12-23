@@ -1,0 +1,873 @@
+/* Self-hosted fonts (SIL Open Font License) */
+@font-face { font-family: "Francois One"; src: url("../res/claude/fonts/francois-one-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../res/claude/fonts/lato-300.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../res/claude/fonts/lato-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../res/claude/fonts/lato-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+
+:root {
+	--ink: #1c1f3a;
+	--soft: #565a72;
+	--blue: #2c58aa;
+	--spectrum: #e17a3e, #e85f29, #f02623, #3d52a6, #2c58aa, #24addc, #00bbed;
+	--header-h: 5rem;
+	--gutter: clamp(1.25rem, 5vw, 4.5rem); /* left/right margin shared by everything */
+	--section-gap: clamp(6rem, 17vh, 11rem);
+	--h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem); /* the size of every section heading */
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: #fff;
+	color: var(--ink);
+	font: 400 1.125rem/1.6 "Lato", "Helvetica Neue", Arial, sans-serif;
+	overflow-x: clip;
+}
+
+img,
+canvas {
+	display: block;
+	max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h1 {
+	font-size: clamp(2.375rem, 1.3rem + 4.2vw, 4.5rem);
+	font-weight: 300;
+	line-height: 1.1;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+
+h2 {
+	font-family: "Francois One", "Arial Narrow", sans-serif;
+	font-size: var(--h2);
+	font-weight: 400; /* Francois One has a single weight */
+	line-height: 1.15;
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	color: var(--blue);
+}
+
+a:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 4px;
+}
+
+.skip {
+	position: absolute;
+	top: -4rem;
+	left: var(--gutter);
+	z-index: 10;
+	padding: 0.6rem 1rem;
+	background: var(--ink);
+	color: #fff;
+}
+
+.skip:focus {
+	top: 0.75rem;
+	color: #fff;
+}
+
+/* Header */
+.site-header {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	position: relative;
+	z-index: 2; /* stays above the full-screen intro that slides under it */
+	height: var(--header-h);
+	padding-inline: var(--gutter);
+}
+
+.brand {
+	display: grid;
+	grid-template-columns: auto auto;
+	justify-content: start;
+	align-items: baseline;
+	column-gap: 0.75rem;
+	font-size: 2rem;
+	font-weight: 300;
+	line-height: 1;
+	letter-spacing: 0.01em;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+/* stands on the baseline, lowered to the middle of the letters (0.74 x the font size tall) */
+.logo {
+	width: auto;
+	height: 2rem;
+	translate: 0 calc(50% - 0.74 * 2rem / 2);
+}
+
+.site-nav {
+	display: grid;
+	grid-auto-flow: column;
+	align-items: center;
+	column-gap: clamp(1.25rem, 2.6vw, 2.5rem);
+	font-size: 1rem;
+}
+
+.site-nav a {
+	padding-block: 0.65rem;
+	text-decoration: none;
+}
+
+.site-nav .nav-contact {
+	font-weight: 700;
+}
+
+.site-nav a:hover,
+.site-nav [aria-current] {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.4em;
+}
+
+/* Intro: fills the first screen, starting under the header. Equal flexible rows above and
+   below the headline, text and road keep those in the middle; the button sits in the last one */
+.intro {
+	isolation: isolate;
+	overflow-x: clip; /* the road is wider than a phone */
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(7rem, 1fr) auto auto auto minmax(9rem, 1fr);
+	position: relative;
+	min-height: 100vh;
+	min-height: 100svh;
+	margin-top: calc(-1 * var(--header-h));
+	text-align: center;
+}
+
+.intro h1,
+.intro > p {
+	position: relative;
+	z-index: 1;
+	justify-self: center;
+	margin-inline: var(--gutter);
+}
+
+.intro h1 {
+	grid-row: 2;
+	max-width: 20ch;
+}
+
+.intro .stat {
+	font-weight: 400;
+	color: var(--blue);
+}
+
+/* the white halo keeps the paragraph legible over the far end of the road */
+.intro > p {
+	grid-row: 3;
+	max-width: 38em;
+	margin-top: 1.5rem;
+	font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+	line-height: 1.5;
+	text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 8px #fff, 0 0 14px rgba(255, 255, 255, 0.9);
+}
+
+/* wider than the screen on phones, so the traffic stays large enough to read as a road */
+.traffic {
+	grid-row: 4;
+	justify-self: center;
+	width: clamp(46rem, 100vw, 100rem);
+	max-width: none;
+	height: auto;
+	aspect-ratio: 1248 / 240;
+	margin-top: -1.25rem;
+	-webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.35) 22%, #000 55%);
+	mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.35) 22%, #000 55%);
+	pointer-events: none;
+}
+
+.intro:has(.cta-box.open) .source {
+	visibility: hidden;
+}
+
+.source {
+	position: absolute;
+	inset: auto var(--gutter) 1.25rem;
+	color: var(--soft);
+	font-size: 0.875rem;
+}
+
+/* Call to action: a transparent pill with an iridescent stroke in the logo's colors.
+   Clicking it makes the stroke grow into a panel with the contact form (src/js/contact.js) */
+.intro {
+	--cta-h: 3.15rem;
+	--cta-time: 0.55s;
+	--cta-ease: cubic-bezier(0.3, 0.9, 0.3, 1);
+	/* contact.js sets --grow to the extra height of the open panel: the page moves down by it */
+	padding-bottom: var(--grow, 0px);
+	transition: padding-bottom var(--cta-time) var(--cta-ease);
+}
+
+.cta-wrap {
+	display: grid;
+	grid-row: 5;
+	justify-content: center;
+	align-items: start;
+	align-self: center;
+	container-type: inline-size; /* 100cqi = the full width of the section */
+	height: var(--cta-h); /* the open panel hangs out below, so the content above stays put */
+}
+
+.cta-box {
+	--cta-border: 3px;
+	position: relative;
+	z-index: 2;
+	height: var(--cta-h);
+	border-radius: calc(var(--cta-h) / 2);
+	background: transparent;
+	transition:
+		width var(--cta-time) var(--cta-ease),
+		height var(--cta-time) var(--cta-ease),
+		border-radius var(--cta-time) var(--cta-ease),
+		background-color 0.3s ease,
+		transform 0.2s ease;
+}
+
+.cta-box.open {
+	border-radius: 1.25rem;
+	background: #fff;
+}
+
+/* the gradient is painted only inside the border stroke:
+   the mask cuts the padding-box interior out, leaving a ring the width of --cta-border */
+.cta-box::before,
+.contact-panel::before,
+.pill::before {
+	--cta-border: 3px;
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	padding: var(--cta-border);
+	border-radius: inherit;
+	background: conic-gradient(
+		from 0deg,
+		#e17a3e, #e85f29, #f02623, #3d52a6, #2c58aa, #24addc, #00bbed, #3d50a5, #e17a3e
+	);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	pointer-events: none;
+}
+
+.cta {
+	display: block;
+	width: 100%;
+	height: var(--cta-h);
+	padding: 0 2.4em;
+	border: 0;
+	border-radius: inherit;
+	background: transparent;
+	color: var(--ink);
+	font: 700 1.125rem/1 "Lato", "Helvetica Neue", Arial, sans-serif;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color 0.2s ease, opacity 0.2s ease 0.25s, visibility 0s;
+}
+
+.cta-box.open .cta {
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.12s ease, visibility 0s 0.12s;
+}
+
+.cta-box:not(.open):hover,
+.cta-box:not(.open):focus-within {
+	transform: translateY(-2px);
+}
+
+.cta-box:not(.open):active {
+	transform: translateY(0);
+}
+
+.cta:hover,
+.cta:focus-visible {
+	color: #2c58aa;
+}
+
+.cta:focus-visible {
+	outline: 2px solid #2c58aa;
+	outline-offset: 6px;
+}
+
+/* after the message was sent */
+.cta-box:not(.open):has(.cta:disabled) {
+	opacity: 0.65;
+	transform: none;
+}
+
+.cta:disabled {
+	color: var(--ink);
+	cursor: default;
+}
+
+/* the form itself, on the home page and on contact.html */
+.contact {
+	display: grid;
+	box-sizing: border-box;
+	padding: 2rem;
+	color: var(--ink);
+	text-align: left;
+}
+
+/* inside the button it always has its final size; the growing border uncovers it */
+.cta-box .contact {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: min(36.4rem, 100cqi - 2 * var(--gutter)); /* never past the sections' left and right margins */
+	padding-top: 3rem;
+	translate: -50% 0;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.15s ease, visibility 0s 0.15s;
+}
+
+.cta-box.open .contact {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 0.3s ease 0.2s, visibility 0s;
+}
+
+/* contact.html: the same panel, always open */
+.contact-page {
+	display: grid;
+	justify-items: center;
+	text-align: center;
+}
+
+.contact-page {
+	padding: clamp(2rem, 7vh, 5rem) var(--gutter) 0;
+}
+
+.contact-page > p {
+	margin: 1rem 0 2.5rem;
+}
+
+.contact-panel {
+	--cta-border: 3px;
+	position: relative;
+	width: min(36.4rem, 100%);
+	border-radius: 1.25rem;
+}
+
+/* while the border is moving, nothing may stick out of it */
+.cta-box.moving {
+	overflow: hidden;
+}
+
+.contact label {
+	margin-bottom: 0.35rem;
+	font-weight: 700;
+}
+
+.contact input,
+.contact textarea {
+	box-sizing: border-box;
+	width: 100%;
+	margin-bottom: 1.1rem;
+	padding: 0.7rem 0.8rem;
+	border: 1px solid #7e7e7e;
+	border-radius: 0.5rem;
+	background: #fff;
+	color: inherit;
+	font: inherit; /* 16px or more, so phones don't zoom in */
+}
+
+.contact textarea {
+	min-height: 6rem;
+	resize: vertical;
+	line-height: 1.4;
+}
+
+.contact input:focus-visible,
+.contact textarea:focus-visible {
+	border-color: #2c58aa;
+	outline: 2px solid #2c58aa;
+	outline-offset: 0;
+}
+
+/* only after the visitor has filled in or tried to send the field */
+.contact input:user-invalid,
+.contact textarea:user-invalid {
+	border-color: #c81815;
+	outline-color: #c81815;
+}
+
+/* bots fill this in, people never see it */
+.contact .contact-trap {
+	display: none;
+}
+
+.contact-submit:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.contact-submit {
+	padding: 1em 2.4em;
+	border: 0;
+	border-radius: 999px;
+	background: #2c58aa;
+	color: #fff;
+	font: 700 1rem/1 "Lato", "Helvetica Neue", Arial, sans-serif;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+.contact-submit:hover {
+	background: #3d52a6;
+}
+
+.contact-submit:focus-visible,
+.contact-close:focus-visible {
+	outline: 2px solid #2c58aa;
+	outline-offset: 3px;
+}
+
+.contact-status:not(:empty) {
+	margin-top: 1rem;
+	font-size: 0.95rem;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.contact-close {
+	position: absolute;
+	top: 0.6rem;
+	right: 0.6rem;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	/* an x made of two rounded-looking strokes */
+	background:
+		linear-gradient(45deg, transparent 47%, var(--ink) 47% 53%, transparent 53%) center / 1rem 1rem no-repeat,
+		linear-gradient(-45deg, transparent 47%, var(--ink) 47% 53%, transparent 53%) center / 1rem 1rem no-repeat;
+	cursor: pointer;
+}
+
+.contact-close:hover {
+	background-color: rgba(28, 31, 58, 0.08);
+}
+
+@media (max-width: 480px) {
+	.contact {
+		padding: 1.5rem 1.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.intro,
+	.cta-box,
+	.cta,
+	.contact {
+		transition: none !important;
+	}
+}
+
+/* Links that look like the button in the intro */
+.pill {
+	display: inline-grid;
+	align-items: center;
+	position: relative;
+	height: 3.15rem;
+	padding: 0 2.4em;
+	border-radius: 999px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	line-height: 1;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transition: transform 0.2s ease;
+}
+
+.pill:hover {
+	transform: translateY(-2px);
+}
+
+/* Sections: text on one side, artwork driven by the scroll on the other */
+.split,
+.encircled,
+.closing {
+	margin-top: var(--section-gap);
+	scroll-margin-top: 2rem;
+}
+
+.split {
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	align-items: center;
+	column-gap: clamp(2rem, 6vw, 6rem);
+	max-width: 90rem;
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.split.art-left {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+#integration {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.split .copy > p {
+	max-width: 36em;
+	margin-top: 1.25rem;
+	font-size: 1.25rem;
+}
+
+.scroll-art {
+	width: 100%;
+	height: auto;
+}
+
+/* as large as fits: never taller than the screen */
+.row-art {
+	justify-self: end;
+	max-width: min(28rem, calc(88vh * 450 / 930));
+}
+
+.stack-art {
+	justify-self: center;
+	max-width: min(33rem, calc(82vh * 560 / 640));
+}
+
+/* Three equal columns sharing the same three rows (subgrid), so icons, headings and texts
+   line up even when one of them is longer */
+.tools {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-rows: repeat(3, auto);
+	column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+	margin-top: 3.5rem;
+}
+
+.tool {
+	display: grid;
+	grid-row: span 3;
+	grid-template-rows: subgrid;
+	justify-items: center;
+	text-align: center;
+}
+
+.icon {
+	width: 3rem;
+	height: 3rem;
+}
+
+.tool h3 {
+	margin: 1rem 0 0.5rem;
+	font-size: 1.1875rem;
+	font-weight: 700;
+	line-height: 1.3;
+	text-wrap: balance;
+}
+
+.tool p {
+	color: var(--soft);
+	font-size: 1.0625rem;
+	line-height: 1.55;
+}
+
+/* Centered text inside the circle of the koi */
+.encircled {
+	display: grid;
+	justify-content: center; /* on phones the ring is wider than the screen and overflows evenly */
+	overflow-x: clip;
+}
+
+.ring {
+	container-type: inline-size;
+	display: grid;
+	width: max(42rem, min(1120px, 100vw - 2 * var(--gutter), 96vh * 988 / 780));
+}
+
+.ring > *,
+.ring noscript > img {
+	grid-area: 1 / 1;
+}
+
+/* cqi = 1% of the ring's width. The koi leave an oval of about 34 x 25cqi free,
+   centered 5cqi above the middle of the picture */
+.ring .copy {
+	display: grid;
+	justify-items: center;
+	place-self: center;
+	z-index: 1;
+	width: 31cqi;
+	translate: 0 -5cqi;
+	text-align: center;
+}
+
+.ring h2 {
+	font-size: clamp(1.375rem, 3.1cqi, 2.125rem);
+}
+
+.ring p {
+	margin-top: 0.5em;
+	font-size: clamp(0.9375rem, 1.9cqi, 1.25rem);
+	line-height: 1.45;
+}
+
+.ring-icon {
+	width: clamp(2.25rem, 4.3cqi, 3rem);
+	height: auto;
+	margin-top: 0.75rem;
+}
+
+/* Lines of code between two curly brackets */
+.code-frame {
+	display: grid;
+	grid-template-columns: minmax(0, 125fr) minmax(0, 345fr) minmax(0, 125fr);
+	align-items: center;
+	column-gap: 5%;
+	width: 100%;
+	max-width: 38rem;
+}
+
+.code-frame img {
+	width: 100%;
+	height: auto;
+}
+
+.code-art {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 345 / 400;
+}
+
+.icon-row {
+	display: grid;
+	grid-auto-flow: column;
+	justify-content: start;
+	column-gap: 3rem;
+	margin: 2.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.icon-row li {
+	display: grid;
+	grid-template-columns: auto auto;
+	align-items: center;
+	column-gap: 0.85rem;
+	font-size: 1.0625rem;
+	font-weight: 700;
+}
+
+/* Closing call to action between two square brackets */
+.closing {
+	display: grid;
+	grid-template-columns: auto minmax(0, auto) auto;
+	justify-content: center;
+	align-items: center;
+	column-gap: clamp(1rem, 5vw, 4.5rem);
+	padding-inline: var(--gutter);
+	text-align: center;
+}
+
+.closing > img {
+	width: auto;
+	height: clamp(7.5rem, 20vw, 13rem);
+}
+
+.closing .copy {
+	display: grid;
+	justify-items: center;
+	row-gap: 1.75rem;
+}
+
+/* without JavaScript the still images take the place of the canvases */
+@media (scripting: none) {
+	canvas {
+		display: none;
+	}
+
+	noscript {
+		display: contents; /* the image takes the canvas's place in the grid */
+	}
+}
+
+/* Footer */
+.footer {
+	margin-top: var(--section-gap);
+}
+
+.footer-main {
+	display: grid;
+	grid-template-columns: minmax(0, 27rem) auto;
+	justify-content: space-between;
+	align-items: center;
+	gap: 2.25rem 4rem;
+	max-width: 90rem;
+	margin-inline: auto;
+	padding: 4rem var(--gutter);
+}
+
+.footer .brand {
+	grid-column: 1 / -1;
+}
+
+.footer-legal {
+	grid-column: 1 / -1;
+	color: var(--soft);
+	font-size: 0.9375rem;
+}
+
+.footer-bar {
+	height: 3rem;
+	border-top: 4px solid;
+	border-image: linear-gradient(to right, var(--spectrum)) 1;
+	background: var(--ink);
+}
+
+@media (max-width: 1100px) {
+	.split,
+	.split.art-left,
+	#integration {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 3rem;
+	}
+
+	.split .copy {
+		max-width: 46rem;
+	}
+
+	.art-left .code-frame {
+		order: 1; /* text first, then its picture, as in the other sections */
+		justify-self: center;
+		max-width: 30rem;
+	}
+
+	.row-art {
+		justify-self: center;
+		max-width: min(20rem, 70vw, calc(75vh * 450 / 930));
+	}
+
+	.stack-art {
+		max-width: min(26rem, 88vw, calc(70vh * 560 / 640));
+	}
+}
+
+@media (max-width: 800px) {
+	.site-nav a:not(.nav-contact) {
+		display: none;
+	}
+
+	.brand {
+		font-size: 1.625rem;
+	}
+
+	.brand .logo {
+		height: 1.625rem;
+		translate: 0 calc(50% - 0.74 * 1.625rem / 2);
+	}
+
+	.footer-main {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.tools {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		row-gap: 2.25rem;
+		margin-top: 2.75rem;
+	}
+
+	/* icon beside the text, so the three tools stay compact */
+	.tool {
+		grid-row: auto;
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-rows: auto auto;
+		justify-items: start;
+		column-gap: 1.25rem;
+		text-align: left;
+	}
+
+	.tool .icon {
+		grid-row: span 2;
+	}
+
+	.tool h3 {
+		margin-top: 0;
+	}
+
+	.split .copy > p {
+		font-size: 1.125rem;
+	}
+
+	.closing {
+		column-gap: 0.5rem;
+	}
+
+	.closing .pill {
+		padding-inline: 1.4em;
+	}
+
+	.icon-row {
+		column-gap: 1.75rem;
+	}
+
+	.icon-row .icon {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.closing > img {
+		height: 5.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}

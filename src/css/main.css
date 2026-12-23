@@ -1,0 +1,935 @@
+/* Self-hosted fonts (SIL Open Font License) */
+@font-face { font-family: "Francois One"; src: local("Francois One"), local("FrancoisOne-Regular"), url("../res/claude/fonts/francois-one-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: local("Lato Hairline"), local("Lato-Hairline"), url("../res/claude/fonts/lato-100.woff2") format("woff2"); font-weight: 100; font-display: swap; }
+@font-face { font-family: "Lato"; src: local("Lato Light"), local("Lato-Light"), url("../res/claude/fonts/lato-300.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Lato"; src: local("Lato Regular"), local("Lato-Regular"), url("../res/claude/fonts/lato-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: local("Lato Bold"), local("Lato-Bold"), url("../res/claude/fonts/lato-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+	--ink: #1c1f3a;
+	--section-gap: 15vh;
+	--page-margin: 8px; /* same as the browser default, made explicit for the intro math */
+	--header-h: 4rem;
+	--gutter: clamp(1.3rem, 5.2vw, 3.9rem); /* left/right margin shared by the logo and the sections */
+}
+
+body {
+	margin: var(--page-margin);
+	font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+}
+
+h1 {
+	font-size: 2.5em;
+	font-weight: 300;
+}
+
+h2 {
+	font-family: "Francois One", "Arial Narrow", sans-serif;
+	font-size: 1.15em;
+	font-weight: 350; /* Francois One has a single weight; avoids faux bold */
+}
+
+p {
+	font-size: 1.25em;
+}
+
+/* Header: logo + company name on one line */
+header {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: baseline; /* .logo is then centered on the letters, see below */
+	align-content: center;
+	column-gap: 0.75rem;
+	position: relative;
+	z-index: 2; /* stays above the full-screen intro that slides under it */
+	box-sizing: border-box;
+	height: var(--header-h);
+	padding: 1.25rem var(--gutter) 0;
+}
+
+header > :not(.logo):not(h1):not(.site-nav) {
+	grid-column: 1 / -1;
+}
+
+/* empty header placeholders take no space until they get content */
+header > h2:empty,
+header > img[src=""] {
+	display: none;
+}
+
+.logo {
+	height: 2rem;
+	/* Centered on the letters of the company name. The logo stands on the text's baseline;
+	   this lowers its middle to the middle of the letters, which are 0.74 x the 2rem font size
+	   tall (baseline to the top of f and l). Works for any logo height */
+	translate: 0 calc(50% - 0.74 * 2rem / 2);
+}
+
+header h1 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+header h1 {
+	margin: 0;
+	font-size: 2em;
+	line-height: 1;
+	letter-spacing: 0.01em;
+}
+
+/* Links to the sections, on the same line as the company name */
+.site-nav {
+	display: grid;
+	grid-auto-flow: column;
+	column-gap: clamp(1.25rem, 2.6vw, 2.5rem);
+	font-size: 1rem;
+	white-space: nowrap;
+}
+
+.site-nav a {
+	padding-block: 0.5rem;
+}
+
+/* every text link, in the header and the footer, looks and reacts the same */
+.site-nav a,
+.footer-links a {
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav [aria-current],
+.footer-links a:hover,
+.footer-links a:focus-visible,
+.footer-links [aria-current] {
+	/* the letters are filled with the gradient of src/res/gradient.png */
+	background: linear-gradient(
+		100deg,
+		#5cbce4, #5490c6 14%, #4e68ae 25%, #4252a1 38%, #2f66ad 48%, #3f8fd0 57%,
+		#50b4e8 67%, #82b1bf 73%, #dc7e40 83%, #d94531 93%, #dd3330
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.site-nav a:focus-visible {
+	outline: 2px solid #2c58aa;
+	outline-offset: 4px;
+}
+
+main > section[id] {
+	scroll-margin-top: 2rem;
+}
+
+/* phones: the links get their own line under the company name */
+@media (max-width: 720px) {
+	:root {
+		--header-h: 6.5rem;
+	}
+
+	.site-nav {
+		grid-column: 1 / -1;
+		justify-content: space-between;
+		column-gap: 0.3rem;
+		margin-top: 0.75rem;
+		font-size: clamp(0.75rem, 3.8vw, 1rem);
+	}
+}
+
+/* Same gap below the header and between sections (edge margins collapse into it) */
+main > section {
+	margin-top: var(--section-gap);
+}
+
+/* The button sits centered in the space that ends the intro, so without an extra margin
+   the gap below it (to the next section) equals the gap above it (to the road) */
+main > .intro + section {
+	margin-top: 0;
+}
+
+/* Content sections line up with the logo */
+main > section:not(.intro) {
+	padding-inline: var(--gutter);
+}
+
+/* Intro: centered statement over the data-traffic road.
+   It fills the first screen, starting at the very top (under the header),
+   with equal flexible rows above and below the headline, text and road, so
+   those sit in the middle of the viewport. The button is centered in the row
+   below: same gap to the road as to the bottom of the viewport. The 7rem
+   minimum keeps the header and button clear of the content on short screens. */
+main > .intro {
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(7rem, 1fr) auto auto auto minmax(7rem, 1fr);
+	min-height: 100vh;
+	min-height: 100svh;
+	margin-top: calc(-1 * (var(--header-h) + var(--page-margin)));
+}
+
+/* no extra space above the headline, so the group is truly centered */
+.intro h1 {
+	grid-row: 2; /* row 1 is the empty space above */
+	margin-top: 0;
+}
+
+/* grid items don't collapse margins: drop the paragraph's top margin
+   so the headline-to-paragraph gap stays what it was */
+.intro p {
+	margin-top: 0;
+	grid-row: 3;
+}
+
+.intro h1,
+.intro p {
+	position: relative;
+	z-index: 1;
+	text-align: center;
+	padding-inline: var(--gutter); /* same margins as the other sections */
+}
+
+.intro .stat {
+	font-weight: 400;
+	color: #2c5baa;
+}
+
+/* white halo keeps the paragraph legible over the top of the image */
+.intro p {
+	font-size: 1.4375em;
+	color: var(--ink);
+	text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 8px #fff, 0 0 14px rgba(255, 255, 255, 0.9);
+}
+
+.traffic {
+	position: relative;
+	grid-row: 4;
+	display: block;
+	width: 100%;
+	max-width: 1248px;
+	height: auto;
+	/* pull the road up under the text by 45% of its height (5.2:1 image: ~8.65% of its width) */
+	margin: max(-8.65%, -108px) auto 0;
+	/* the bottom 30px of the image are empty: ignore them when spacing the button */
+	margin-bottom: max(-2.4%, -30px);
+	/* the far end of the road fades out behind the text */
+	-webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.35) 30%, #000 62%);
+	mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.35) 30%, #000 62%);
+	pointer-events: none;
+}
+
+/* phones: only the right half of the road (624:240 = half of the image), starting at the left edge
+   of the screen and 35% wider than it; what passes the right edge is cut off */
+@media (max-width: 720px) {
+	main > .intro {
+		overflow-x: clip;
+		margin-inline: calc(-1 * var(--page-margin)); /* so the cut is at the edge of the screen */
+		padding-inline: var(--page-margin);
+	}
+
+	.traffic {
+		width: calc(1.35 * (100% + 2 * var(--page-margin)));
+		max-width: none;
+		aspect-ratio: 624 / 240;
+		object-fit: cover;
+		object-position: right;
+		/* pulled up under the text by 45% of its height, like on desktop (height = 0.52 x the screen width) */
+		margin: calc(-0.234 * (100% + 2 * var(--page-margin))) 0 -6.5% calc(-1 * var(--page-margin));
+	}
+}
+
+/* Call to action: a transparent pill with an iridescent stroke in the logo's colors.
+   Clicking it makes the stroke grow into a panel with the contact form (src/js/contact.js) */
+.intro {
+	--cta-h: 3.15rem;
+	--cta-time: 0.55s;
+	--cta-ease: cubic-bezier(0.3, 0.9, 0.3, 1);
+	/* contact.js sets --grow to the extra height of the open panel: the page moves down by it */
+	padding-bottom: var(--grow, 0px);
+	transition: padding-bottom var(--cta-time) var(--cta-ease);
+}
+
+.cta-wrap {
+	display: flex;
+	grid-row: 5;
+	justify-content: center;
+	align-items: flex-start;
+	align-self: center;
+	container-type: inline-size; /* 100cqi = the full width of the section */
+	height: var(--cta-h); /* the open panel hangs out below, so the content above stays put */
+}
+
+.cta-box {
+	--cta-border: 3px;
+	position: relative;
+	z-index: 2;
+	flex: none;
+	height: var(--cta-h);
+	border-radius: calc(var(--cta-h) / 2);
+	background: transparent;
+	transition:
+		width var(--cta-time) var(--cta-ease),
+		height var(--cta-time) var(--cta-ease),
+		border-radius var(--cta-time) var(--cta-ease),
+		background-color 0.3s ease,
+		transform 0.2s ease;
+}
+
+.cta-box.open {
+	border-radius: 1.25rem;
+	background: #fff;
+}
+
+/* the gradient is painted only inside the border stroke:
+   the mask cuts the padding-box interior out, leaving a ring the width of --cta-border */
+.cta-box::before,
+.contact-panel::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	padding: var(--cta-border);
+	border-radius: inherit;
+	background: conic-gradient(
+		from 0deg,
+		#e17a3e, #e85f29, #f02623, #3d52a6, #2c58aa, #24addc, #00bbed, #3d50a5, #e17a3e
+	);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	pointer-events: none;
+}
+
+.cta {
+	display: block;
+	width: 100%;
+	height: var(--cta-h);
+	padding: 0 2.4em;
+	border: 0;
+	border-radius: inherit;
+	background: transparent;
+	color: var(--ink);
+	font: 700 1.125rem/1 "Lato", "Helvetica Neue", Arial, sans-serif;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color 0.2s ease, opacity 0.2s ease 0.25s, visibility 0s;
+}
+
+.cta-box.open .cta {
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.12s ease, visibility 0s 0.12s;
+}
+
+.cta-box:not(.open):hover,
+.cta-box:not(.open):focus-within {
+	transform: translateY(-2px);
+}
+
+.cta-box:not(.open):active {
+	transform: translateY(0);
+}
+
+.cta:hover,
+.cta:focus-visible {
+	color: #2c58aa;
+}
+
+.cta:focus-visible {
+	outline: 2px solid #2c58aa;
+	outline-offset: 6px;
+}
+
+/* after the message was sent */
+.cta-box:not(.open):has(.cta:disabled) {
+	opacity: 0.65;
+	transform: none;
+}
+
+.cta:disabled {
+	color: var(--ink);
+	cursor: default;
+}
+
+/* the form itself, on the home page and on contact.html */
+.contact {
+	display: grid;
+	box-sizing: border-box;
+	padding: 2rem;
+	color: var(--ink);
+	text-align: left;
+}
+
+/* inside the button it always has its final size; the growing border uncovers it */
+.cta-box .contact {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: min(36.4rem, 100cqi - 2 * var(--gutter)); /* never past the sections' left and right margins */
+	padding-top: 3rem;
+	translate: -50% 0;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.15s ease, visibility 0s 0.15s;
+}
+
+.cta-box.open .contact {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 0.3s ease 0.2s, visibility 0s;
+}
+
+/* contact.html: the same panel, always open */
+.contact-page {
+	display: grid;
+	justify-items: center;
+	text-align: center;
+}
+
+.contact-page h1 {
+	margin: 0 0 2rem;
+}
+
+.contact-panel {
+	--cta-border: 3px;
+	position: relative;
+	width: min(36.4rem, 100%);
+	border-radius: 1.25rem;
+}
+
+/* while the border is moving, nothing may stick out of it */
+.cta-box.moving {
+	overflow: hidden;
+}
+
+.contact label {
+	margin-bottom: 0.35rem;
+	font-weight: 700;
+}
+
+.contact input,
+.contact textarea {
+	box-sizing: border-box;
+	width: 100%;
+	margin-bottom: 1.1rem;
+	padding: 0.7rem 0.8rem;
+	border: 1px solid #7e7e7e;
+	border-radius: 0.5rem;
+	background: #fff;
+	color: inherit;
+	font: inherit; /* 16px or more, so phones don't zoom in */
+}
+
+.contact textarea {
+	min-height: 6rem;
+	resize: vertical;
+	line-height: 1.4;
+}
+
+.contact input:focus-visible,
+.contact textarea:focus-visible {
+	border-color: #2c58aa;
+	outline: 2px solid #2c58aa;
+	outline-offset: 0;
+}
+
+/* only after the visitor has filled in or tried to send the field */
+.contact input:user-invalid,
+.contact textarea:user-invalid {
+	border-color: #c81815;
+	outline-color: #c81815;
+}
+
+/* bots fill this in, people never see it */
+.contact .contact-trap {
+	display: none;
+}
+
+.contact-submit:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.contact-submit {
+	padding: 1em 2.4em;
+	border: 0;
+	border-radius: 999px;
+	background: #2c58aa;
+	color: #fff;
+	font: 700 1rem/1 "Lato", "Helvetica Neue", Arial, sans-serif;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+.contact-submit:hover {
+	background: #3d52a6;
+}
+
+.contact-submit:focus-visible,
+.contact-close:focus-visible {
+	outline: 2px solid #2c58aa;
+	outline-offset: 3px;
+}
+
+.contact-status:not(:empty) {
+	margin-top: 1rem;
+	font-size: 0.95rem;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.contact-close {
+	position: absolute;
+	top: 0.6rem;
+	right: 0.6rem;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	/* an x made of two rounded-looking strokes */
+	background:
+		linear-gradient(45deg, transparent 47%, var(--ink) 47% 53%, transparent 53%) center / 1rem 1rem no-repeat,
+		linear-gradient(-45deg, transparent 47%, var(--ink) 47% 53%, transparent 53%) center / 1rem 1rem no-repeat;
+	cursor: pointer;
+}
+
+.contact-close:hover {
+	background-color: rgba(28, 31, 58, 0.08);
+}
+
+@media (max-width: 480px) {
+	.contact {
+		padding: 1.5rem 1.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.intro,
+	.cta-box,
+	.cta,
+	.contact {
+		transition: none !important;
+	}
+}
+
+/* Value propositions: heading, paragraph and tools share one left-aligned column.
+   75ch here equals 60ch at the paragraph's larger (1.25em) text size */
+.value_proposition {
+	max-width: 75ch;
+	text-align: left;
+}
+
+/* Two sections held by a pair of angled brackets: the opening one in the space left of the first
+   text, the closing one in the space right of the second. Both sections are --bracket tall, so
+   each bracket fills the full height of its section and both have the same size */
+.with-bracket {
+	--bracket: 20.4rem;
+	display: grid;
+	grid-template-columns: minmax(0, 75ch) minmax(max-content, 1fr); /* always room for the bracket */
+	align-items: center;
+	column-gap: clamp(1.5rem, 4vw, 4rem);
+	min-height: var(--bracket);
+	max-width: none;
+}
+
+/* the text sits against the right margin, still left-aligned */
+.with-bracket.to-right {
+	grid-template-columns: minmax(max-content, 1fr) minmax(0, 75ch);
+}
+
+.with-bracket h2 {
+	margin-top: 0;
+}
+
+.with-bracket .copy > :last-child {
+	margin-bottom: 0;
+}
+
+.bracket {
+	justify-self: center;
+	width: auto;
+	height: var(--bracket);
+}
+
+.to-right .copy {
+	grid-area: 1 / 2;
+}
+
+.to-right .bracket {
+	grid-area: 1 / 1;
+}
+
+/* no room beside the text: the brackets become a background behind it, moved outwards by 30% of
+   their width, past the edge of the screen. Each one is most visible (60%) at that edge and fades
+   out towards the other side */
+@media (max-width: 900px) {
+	main > .value_proposition.with-bracket {
+		overflow-x: clip;
+		margin-inline: calc(-1 * var(--page-margin)); /* so the cut is at the edge of the screen */
+		padding-inline: calc(var(--gutter) + var(--page-margin));
+	}
+
+	.with-bracket,
+	.with-bracket.to-right {
+		grid-template-columns: minmax(0, 1fr);
+		isolation: isolate;
+		min-height: 0;
+	}
+
+	.with-bracket .copy,
+	.with-bracket .bracket {
+		grid-area: 1 / 1;
+	}
+
+	.with-bracket .copy {
+		z-index: 1;
+	}
+
+	.bracket {
+		justify-self: end;
+		width: min(100%, 26rem);
+		height: auto;
+		opacity: 0.6;
+		translate: 30% 0;
+		-webkit-mask-image: linear-gradient(to left, #000 20%, transparent);
+		mask-image: linear-gradient(to left, #000 20%, transparent);
+	}
+
+	.to-right .bracket {
+		justify-self: start;
+		translate: -30% 0;
+		-webkit-mask-image: linear-gradient(to right, #000 20%, transparent);
+		mask-image: linear-gradient(to right, #000 20%, transparent);
+	}
+}
+
+/* Column fitted to this paragraph's longest line, so the tools center under the visible
+   text rather than under an invisible wider box. Adjust if the paragraph is reworded */
+.with-art .copy {
+	max-width: 67.5ch;
+}
+
+.with-art h2 {
+	margin-top: 0;
+}
+
+/* Text on the left, scroll-driven artwork on the right (src/js/scroll_art.js) */
+.with-art {
+	display: grid;
+	grid-template-columns: minmax(0, 67.5ch) minmax(0, 1fr);
+	align-items: center;
+	column-gap: clamp(1.5rem, 4vw, 4rem);
+	max-width: none;
+}
+
+/* as large as fits: never taller than 85% of the viewport (450:930 image) */
+.scroll-art {
+	display: block;
+	justify-self: end;
+	width: 100%;
+	max-width: min(450px, calc(85vh * 450 / 930));
+	height: auto;
+}
+
+/* Centered text inside the circle of the koi animation */
+main > .value_proposition.encircled {
+	display: grid;
+	justify-content: center; /* on phones the ring is wider than the screen and overflows evenly */
+	max-width: none;
+	padding-inline: 0;
+	overflow-x: clip;
+}
+
+/* as large as fits the screen, but never so small that the text outgrows the circle */
+.ring {
+	container-type: inline-size;
+	display: grid;
+	width: max(42rem, min(988px, 100vw - 2 * var(--page-margin), 90vh * 988 / 780));
+}
+
+.ring > * {
+	grid-area: 1 / 1;
+}
+
+.ring .scroll-art {
+	max-width: none;
+}
+
+/* cqi = 1% of the ring's width. The koi leave an oval of about 34 x 25cqi free,
+   centered 5cqi above the middle of the picture */
+.ring .copy {
+	place-self: center;
+	z-index: 1;
+	width: 28cqi;
+	translate: 0 -5cqi;
+	text-align: center;
+}
+
+.ring h2 {
+	margin: 0 0 0.6em;
+	font-size: clamp(1rem, 1.86cqi, 1.15rem);
+}
+
+.ring p {
+	margin: 0;
+	font-size: clamp(0.95rem, 2.02cqi, 1.25rem);
+}
+
+/* same line weight as the icons in Tools for Agents (60 units = 2.5rem) */
+.ring-icon {
+	display: block;
+	width: clamp(2rem, 4.05cqi, 2.5rem);
+	height: auto;
+	aspect-ratio: 60 / 36;
+	margin: 0.9rem auto 0;
+}
+
+/* without JavaScript the still image takes the canvas's place */
+@media (scripting: none) {
+	canvas.scroll-art {
+		display: none;
+	}
+}
+
+@media (max-width: 900px) {
+	.with-art {
+		grid-template-columns: minmax(0, 1fr);
+		position: relative;
+		isolation: isolate;
+	}
+
+	/* the server wall is a still background here: invisible on the left, 60% on the right.
+	   The hidden canvas never loads its animation frames */
+	.with-art .scroll-art {
+		display: none;
+	}
+
+	.with-art::before {
+		content: "";
+		position: absolute;
+		inset: 0 calc(-1 * var(--page-margin)) 0 0;
+		z-index: -1;
+		background: url("../res/claude/server_row2.png") right center / auto 100% no-repeat;
+		opacity: 0.6;
+		-webkit-mask-image: linear-gradient(to right, transparent, #000);
+		mask-image: linear-gradient(to right, transparent, #000);
+	}
+}
+
+/* Tools for Agents: three equal columns, as wide as the paragraph above. The articles share
+   the same three rows (subgrid), so icons, headings and texts line up across all of them
+   even when one heading or text is longer */
+.tools {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-rows: repeat(3, auto);
+	column-gap: 2rem;
+	padding-top: 2.5rem;
+	font-family: "Avenir Next", Avenir, "Century Gothic", Futura, system-ui, sans-serif;
+}
+
+.tool {
+	display: grid;
+	grid-row: span 3;
+	grid-template-rows: subgrid;
+	justify-items: center;
+	text-align: center;
+}
+
+.tool-icon {
+	width: 2.5rem;
+	height: 2.5rem;
+	margin-bottom: 1rem;
+}
+
+/* icons side by side, left-aligned with the section's text */
+.icon-row {
+	display: grid;
+	grid-auto-flow: column;
+	justify-content: start;
+	gap: clamp(1rem, 14vw - 1.6rem, 8rem);
+	margin-top: 2.5rem;
+}
+
+.icon-row .tool-icon {
+	margin-bottom: 0;
+}
+
+/* an icon with its name beside it */
+.icon-label {
+	display: grid;
+	grid-template-columns: auto auto;
+	align-items: center;
+	column-gap: 0.75rem;
+	font-size: clamp(1rem, 5vw, 1.25rem); /* same as the paragraphs, smaller on narrow phones */
+}
+
+.tool h3 {
+	margin: 0 0 0.75rem;
+	color: var(--ink);
+	font-size: 1.0625rem;
+	font-weight: 400;
+	line-height: 1.3;
+	text-wrap: balance;
+}
+
+.tool p {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+	.tools {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		row-gap: 2.5rem;
+	}
+
+	.tool {
+		grid-row: auto;
+		grid-template-rows: none;
+	}
+
+	.tool p {
+		max-width: 36ch;
+	}
+}
+
+/* Technology stack: four pictures in the logo's colors, names lined up below them */
+.stack {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 3rem clamp(1.5rem, 5vw, 5rem);
+	margin: 2.5rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 1.25em; /* same as the paragraphs */
+}
+
+.stack li {
+	display: grid;
+	grid-template-rows: 9rem auto;
+	justify-items: center;
+	align-items: center;
+	row-gap: 1.25rem;
+}
+
+.stack img {
+	width: auto;
+	max-width: min(100%, 13rem); /* keeps the wide Web picture in balance with the others */
+	height: auto;
+	max-height: 100%;
+}
+
+@media (max-width: 720px) {
+	.stack {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.stack li {
+		grid-template-rows: 7rem auto;
+	}
+}
+
+/* Footer: brand and links on off white, closed off by a dark bar across the full width */
+.footer {
+	margin: var(--section-gap) calc(-1 * var(--page-margin)) calc(-1 * var(--page-margin));
+	--footer-bg: #eeeee8; /* off white */
+	position: relative;
+	background: var(--footer-bg);
+	color: var(--ink);
+}
+
+/* a spark across the top edge with its colors swapped: off white above the edge, white below */
+.footer::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 86%;
+	height: 6rem;
+	aspect-ratio: 202 / 264;
+	translate: -50% -50%;
+	background: linear-gradient(var(--footer-bg) 50%, #fff 50%);
+	-webkit-mask: url("../res/claude/spark.svg") center / 100% 100% no-repeat;
+	mask: url("../res/claude/spark.svg") center / 100% 100% no-repeat;
+	pointer-events: none;
+}
+
+.footer-main {
+	display: grid;
+	grid-template-columns: minmax(0, 27rem) auto;
+	justify-content: space-between;
+	align-items: center;
+	gap: 2.25rem 4rem;
+	padding: 4rem calc(var(--gutter) + var(--page-margin)) 5rem;
+}
+
+/* same lockup as the header */
+.footer-brand {
+	display: flex;
+	grid-column: 1 / -1;
+	align-items: baseline;
+	column-gap: 0.75rem;
+	font-size: 2rem;
+	font-weight: 300;
+	line-height: 1;
+	letter-spacing: 0.01em;
+}
+
+.footer p {
+	margin: 0;
+	font-size: 1.125rem;
+	line-height: 1.6;
+}
+
+.footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem 4rem;
+}
+
+.footer-legal {
+	grid-column: 1 / -1;
+	margin-top: 1rem;
+	color: #5f6274;
+	font-size: 0.9375rem;
+}
+
+.footer-bar {
+	padding: 1.1rem 1rem;
+	border-top: 4px solid;
+	/* the logo's colors, like the border of the contact button */
+	border-image: linear-gradient(to right, #e17a3e, #e85f29, #f02623, #3d52a6, #2c58aa, #24addc, #00bbed) 1;
+	background: var(--ink);
+}
+
+.footer a:focus-visible {
+	outline: 2px solid #24addc;
+	outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+	.footer-main {
+		grid-template-columns: minmax(0, 1fr);
+		padding-block: 3rem;
+	}
+
+	/* small enough to stay above the company name */
+	.footer::before {
+		height: 2.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}

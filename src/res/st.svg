@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 237 234" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1.016006,0,0,1.016006,-393.625309,-381.518736)">
+        <path d="M620.655,470.567L620.655,431.227L521.072,375.508L521.072,416.921L620.655,470.567Z" style="fill:rgb(225,122,62);"/>
+    </g>
+    <g transform="matrix(1.016006,0,0,1.016006,-393.625309,-381.518736)">
+        <path d="M521.081,375.508L521.081,416.921C521.081,416.921 423.226,474.195 423.226,474.195C423.226,474.195 387.424,453.221 387.424,453.221C387.424,453.221 521.081,375.508 521.081,375.508Z" style="fill:rgb(61,82,166);"/>
+    </g>
+    <g transform="matrix(1.016006,0,0,1.016006,-393.605939,-381.545726)">
+        <path d="M387.405,453.248C387.405,453.248 387.415,527.938 387.415,527.938L423.217,508.073C423.217,508.073 423.207,474.221 423.207,474.221C423.207,474.221 387.405,453.248 387.405,453.248Z" style="fill:rgb(36,173,220);"/>
+    </g>
+    <g transform="matrix(1.016006,0,0,1.016006,-393.605939,-381.545726)">
+        <path d="M387.415,527.938L521.062,605.083L554.592,585.437L423.207,508.073L387.415,527.938Z" style="fill:rgb(61,80,165);"/>
+    </g>
+</svg>

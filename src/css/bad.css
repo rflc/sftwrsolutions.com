@@ -1,0 +1,29 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 960px) minmax(0, 1fr);
+  grid-template-rows: 1fr;
+}
+
+.hero div {
+
+  grid-area:;
+  grid-row:    1;
+  grid-column: 2;
+
+  display: grid;
+  grid-template-rows:    repeat(1fr, 3);
+  grid-template-columns: repeat(1fr, 3);
+}
+
+.hero h2 {
+grid-row: 2;
+grid-column: 1 / span 3;
+justify-self: center;
+
+color: #fff;
+font-size: 3em;
+font-weight: bold;
+padding-bottom: .80em;
+z-index: 2;
+}
+

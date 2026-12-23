@@ -1,0 +1,72 @@
+img {
+  height: 50vh;
+}
+
+body {
+  margin: 0;
+}
+
+/* Black header: logo with the company name centred beneath it, block sits on the left */
+.site-header {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem);
+  /* monochrome relief: soft key light over a low-poly faceted surface (res/header-texture.svg) */
+  background:
+    radial-gradient(ellipse 420px 190% at 8% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+    url("../res/header-texture.svg") center / cover no-repeat,
+    #000000;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),   /* lit top edge */
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),  /* bevel at the bottom */
+    0 12px 24px -12px rgba(0, 0, 0, 0.85);     /* header floats over the page */
+  position: relative;
+  z-index: 1;
+}
+.site-header__brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;     /* logo and name share a centre line */
+  gap: 0.6rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+.site-header__logo {
+  display: block;
+  width: auto;
+  height: 56px;            /* overrides the global img height */
+}
+.site-header__name {
+  font: 600 0.95rem/1 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Scroll-scrubbed art (driven by js/scroll_art.js). Section height = scroll distance of the sequence. */
+.scroll-art {
+  --art-h: 45vh;
+  position: relative;
+  height: 300vh;
+}
+.scroll-art__sticky {
+  position: sticky;
+  top: calc((100vh - var(--art-h)) / 2); /* pinned vertically centred */
+  height: var(--art-h);
+  width: calc(var(--art-h) * 4 / 5); /* frames are 4:5, so no letterboxing */
+  max-width: 100%;
+  margin: 0 auto;      /* horizontally centred */
+  overflow: hidden;
+  contain: strict;
+  background: #ffffff;
+}
+.scroll-art__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  will-change: transform;
+  transform-origin: 50% 70%;
+}

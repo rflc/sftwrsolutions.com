@@ -1,0 +1,8 @@
+# Local AI-agent tooling (includes symlinks that only resolve on another device)
+.agents/
+.claude/
+
+# Secrets and OS files
+.env
+.env.*
+.DS_Store
