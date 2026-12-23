@@ -1,0 +1,15 @@
+# Files that must not be published to Cloudflare
+.git
+.jj
+.gitignore
+.assetsignore
+.agents
+.claude
+.cloudflare
+.wrangler
+.env
+.env.*
+.DS_Store
+CNAME
+cloudflare.config.ts
+node_modules
