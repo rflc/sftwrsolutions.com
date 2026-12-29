@@ -90,7 +90,7 @@
       this.innerHTML = `
         <header class="site-header"><div class="site-header__bar">
           <a class="site-logo" href="${link('index.html')}"><img src="${link('res/beyond.svg')}" alt="${COMPANY.name}" width="1151" height="354"></a>
-          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle__bars"></span></button>
           <nav class="site-nav" id="site-nav" aria-label="Main"><ul>${NAV.map(item).join('')}</ul></nav>
         </div></header>`;
 

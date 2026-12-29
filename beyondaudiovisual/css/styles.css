@@ -50,7 +50,16 @@ site-header, site-footer { display: block; }
   .submenu .sub-toggle { display: none; }
 }
 @media (max-width: 60rem) {
-  .nav-toggle { display: block; font: inherit; padding: .5rem 1rem; }
+  /* Hamburger icon: three bars that turn into an X while the menu is open */
+  .nav-toggle { display: grid; place-items: center; width: 3rem; height: 3rem; margin-right: -.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after { display: block; width: 1.5rem; height: 0; border-top: 2px solid; }
+  .nav-toggle__bars { position: relative; }
+  .nav-toggle__bars::before, .nav-toggle__bars::after { content: ""; position: absolute; left: 0; top: -2px; }
+  .nav-toggle__bars::before { transform: translateY(-7px); }
+  .nav-toggle__bars::after { transform: translateY(7px); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars { border-color: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::before { border-color: var(--ink); transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after { border-color: var(--ink); transform: rotate(-45deg); }
   .site-nav { display: none; width: 100%; }
   .site-nav.is-open { display: block; }
   .site-nav > ul { display: block; }
