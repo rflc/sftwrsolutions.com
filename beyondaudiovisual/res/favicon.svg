@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title" fill="#000">
+  <title id="title">Beyond Audio Visual</title>
+  <style>@media (prefers-color-scheme: dark) { svg { fill: #fff; } }</style>
+  <g id="disc">
+    <path id="disc-face" fill-rule="evenodd" d="M2 128A126 126 0 1 1 254 128A126 126 0 1 1 2 128ZM94.64 77.2L180.44 128L94.64 178.8Z"/>
+    <path id="play-wall-top" fill="#6e6e6e" d="M68.78 48.62L202.84 128L180.44 128L94.64 77.2Z"/>
+    <path id="play-wall-bottom" fill="#a6a6a6" d="M202.84 128L68.78 207.38L94.64 178.8L180.44 128Z"/>
+    <path id="play-wall-left" fill="#3c3c3c" d="M68.78 207.38L68.78 48.62L94.64 77.2L94.64 178.8Z"/>
+  </g>
+</svg>
